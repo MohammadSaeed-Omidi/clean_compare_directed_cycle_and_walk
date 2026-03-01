@@ -190,11 +190,11 @@ def create_vanila_path(selected_arcs):
 
 
 
-file_path = r"/home/lonely/Desktop/clean codes/clean_directed_cycle_walk_smooth_analysis/build/instances/20_nodes/predecessors_matrix_n_20_i_0.paths"
+file_path = r"build/instances/10_nodes/predecessors_matrix_n_10_i_0.paths"
 predecessor_matrix = read_predecessor_matrix(file_path)
 print("Predecessor matrix:")
 for row in predecessor_matrix:
     print(row)
 
-path = reconstruct_path_safe(0, 2, predecessor_matrix)
+path = reconstruct_path_safe(0, 6, predecessor_matrix)
 print(path)

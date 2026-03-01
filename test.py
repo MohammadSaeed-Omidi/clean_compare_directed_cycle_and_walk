@@ -46,7 +46,7 @@ def read_tsp_file(filename):
     
     return dimension, matrix
 
-def create_undirected_networkx_graph(matrix, bigm=1e4):
+def create_undirected_networkx_graph(matrix, bigm=1e6):
     """Create undirected NetworkX graph from distance matrix"""
     
     G = nx.Graph()
@@ -67,7 +67,7 @@ def create_undirected_networkx_graph(matrix, bigm=1e4):
     
     return G
 
-def create_directed_networkx_graph(matrix, bigm=1e4):
+def create_directed_networkx_graph(matrix, bigm=1e6):
     """Create undirected NetworkX graph from distance matrix"""
     
     G = nx.DiGraph()
@@ -156,7 +156,7 @@ def every_shortest_path(G):
 
 print("\n\n==========================Directed========================\n\n")
 
-filename = "/home/lonely/Desktop/clean codes/clean_directed_cycle_walk_smooth_analysis/build/instances/20_nodes/directed/cycle_20_nodes_instance_0.tsp"
+filename = "build/instances/10_nodes/directed/cycle_10_nodes_instance_0.tsp"
 dimension, distance_matrix = read_tsp_file(filename)
 
 print(f"TSP instance with {dimension} nodes")
@@ -189,7 +189,7 @@ print(every_shortest_path(G_vanila))
 ### transformed
 
 print("=========transformed==============")
-filename = "/home/lonely/Desktop/clean codes/clean_directed_cycle_walk_smooth_analysis/build/instances/20_nodes/directed/walk_20_nodes_instance_0.tsp"
+filename = "build/instances/10_nodes/directed/walk_10_nodes_instance_0.tsp"
 dimension, distance_matrix = read_tsp_file(filename)
 
 print(f"TSP instance with {dimension} nodes")
