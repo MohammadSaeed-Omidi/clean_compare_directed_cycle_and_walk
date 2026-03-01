@@ -64,7 +64,7 @@ int main() {
             for (int i = 0; i < num_vertices; i++) {
                 for (int j = 0; j < num_vertices; j++) {
                     double dist = MATRIX(directed_distances, i, j);
-                    printf("%-4.0f", dist);
+                    printf("%-18.7f", dist);
                 }
                 printf("\n");
             }
@@ -145,12 +145,13 @@ int main() {
 
             solve_directed_to_undirected_tsp_instances(&instance_result, num_vertices, num_instance, &directed_to_undirected_distances);
             solve_transformed_directed_to_undirected_tsp_instances(&instance_result, num_vertices, num_instance, &directed_to_undirected_shortest_path_distances, &directed_predecessors);
-
-            printf("cycle_optimal_value: %lf\n", instance_result.cycle_optimal_value);
-            printf("cycle_normalized_value: %lf\n", instance_result.cycle_normalized_value);
-            printf("walk_optimal_value: %lf\n", instance_result.walk_optimal_value);
-            printf("walk_normalized_value: %lf\n", instance_result.walk_normalized_value);
-            printf("walk_number_of_steps: %ld\n", instance_result.walk_number_of_steps);
+            
+            write_results_to_csv(&instance_result);
+            // printf("cycle_optimal_value: %lf\n", instance_result.cycle_optimal_value);
+            // printf("cycle_normalized_value: %lf\n", instance_result.cycle_normalized_value);
+            // printf("walk_optimal_value: %lf\n", instance_result.walk_optimal_value);
+            // printf("walk_normalized_value: %lf\n", instance_result.walk_normalized_value);
+            // printf("walk_number_of_steps: %ld\n", instance_result.walk_number_of_steps);
             
         }
     }
