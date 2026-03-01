@@ -34,11 +34,13 @@ void generate_full_graph_weights(int num_vertices, igraph_matrix_t* directed_dis
                 MATRIX(*directed_distances, i, j) = MAX_WEIGHT;  // Diagonal elements
             } else {
                 // ===================importnat Note==============================
-                // add 1 to generated value in order to prevent 0 edge value then in calculate calculate_tour_length the value substracered by n
+                // add EPSILON to edge weight then resotre int part just to avoid 0 
+                // since EPSILON is less than 1/n it doesnt change shortest path distance
                 // ===================importnat Note==============================
-                MATRIX(*directed_distances, i, j) = generate_rnadom_uniform()+1;  // Random weight 0-MAX_WEIGHT
-                // matrix[i][j] = (int)(exponential_random(1)*MAX_WEIGHT)+1;  // exponential with gamma 1
-                // MATRIX(*directed_distances, i, j) = (int)(generate_beta_1_d_t2(1.0/4)*MAX_WEIGHT)+1; // beata 1, d
+                
+                // MATRIX(*directed_distances, i, j) = generate_rnadom_uniform()+EPSILON;  // Random weight 0-MAX_WEIGHT
+                // matrix[i][j] = (int)(exponential_random(1)*MAX_WEIGHT)+EPSILON;  // exponential with gamma 1
+                MATRIX(*directed_distances, i, j) = (int)(generate_beta_1_d_t2(1.0/7)*MAX_WEIGHT)+EPSILON; // beata 1, d
             }
         }
     }
@@ -120,7 +122,7 @@ void create_directed_to_undirected_transformed_tsp_instance(long int num_vertice
     for (int i = 0; i < num_vertices*2; i++) {
         for (int j = 0; j < num_vertices*2; j++) {
             double dist = MATRIX(*directed_to_undirected_distances, i, j);
-            printf("%-5d", (int)dist);
+            printf("%-10d", (int)dist);
         }
         printf("\n");
     }
