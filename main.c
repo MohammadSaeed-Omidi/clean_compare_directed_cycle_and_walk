@@ -60,14 +60,14 @@ int main() {
             // generate weight matrix
             generate_full_graph_weights(num_vertices, &directed_distances);
 
-            printf("check matrix.\n");
-            for (int i = 0; i < num_vertices; i++) {
-                for (int j = 0; j < num_vertices; j++) {
-                    double dist = MATRIX(directed_distances, i, j);
-                    printf("%-18.7f", dist);
-                }
-                printf("\n");
-            }
+            // printf("check matrix.\n");
+            // for (int i = 0; i < num_vertices; i++) {
+            //     for (int j = 0; j < num_vertices; j++) {
+            //         double dist = MATRIX(directed_distances, i, j);
+            //         printf("%-18.7f", dist);
+            //     }
+            //     printf("\n");
+            // }
 
             save_tsp_instance(num_vertices, num_instance, &directed_distances);
 
@@ -98,14 +98,14 @@ int main() {
             igraph_matrix_init(&directed_shortest_path_distances, num_vertices, num_vertices);
             calculate_directed_shortest_path_weights(&directed_graph, &directed_weights, &directed_shortest_path_distances);
             
-            printf("transformed matrix: \n");
-            for (int i = 0; i < num_vertices; i++) {
-                for (int j = 0; j < num_vertices; j++) {
-                    double dist = MATRIX(directed_shortest_path_distances, i, j);
-                    printf("%-10d", (int)dist);
-                }
-                printf("\n");
-            }
+            // printf("transformed matrix: \n");
+            // for (int i = 0; i < num_vertices; i++) {
+            //     for (int j = 0; j < num_vertices; j++) {
+            //         double dist = MATRIX(directed_shortest_path_distances, i, j);
+            //         printf("%-10d", (int)dist);
+            //     }
+            //     printf("\n");
+            // }
 
             save_transformed_tsp_instance(num_vertices, num_instance, &directed_shortest_path_distances);
             
@@ -137,6 +137,7 @@ int main() {
             // intilize result
             TSPResult instance_result;
             instance_result.nodes = num_vertices;
+            instance_result.instance_num = num_instance;
             instance_result.cycle_optimal_value = -1;
             instance_result.cycle_normalized_value = -1;
             instance_result.walk_optimal_value = -1;

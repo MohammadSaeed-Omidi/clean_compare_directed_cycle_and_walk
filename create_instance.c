@@ -118,14 +118,14 @@ void create_directed_to_undirected_transformed_tsp_instance(long int num_vertice
     }
 
     
-    printf("transformed matrix: \n");
-    for (int i = 0; i < num_vertices*2; i++) {
-        for (int j = 0; j < num_vertices*2; j++) {
-            double dist = MATRIX(*directed_to_undirected_distances, i, j);
-            printf("%-10d", (int)dist);
-        }
-        printf("\n");
-    }
+    // printf("transformed matrix: \n");
+    // for (int i = 0; i < num_vertices*2; i++) {
+    //     for (int j = 0; j < num_vertices*2; j++) {
+    //         double dist = MATRIX(*directed_to_undirected_distances, i, j);
+    //         printf("%-10d", (int)dist);
+    //     }
+    //     printf("\n");
+    // }
 
     // Transform to non negative and save the file
     FILE* outfile = fopen(output_filename, "w");

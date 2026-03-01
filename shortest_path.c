@@ -145,14 +145,14 @@ void create_directed_predecessors_matrix(igraph_t* directed_graph, igraph_vector
         igraph_vector_int_destroy(&inbound_edges);
     }
 
-    // print predecessor matrix
-    printf("directed_predecessors \n");
-    for (int i = 0; i < num_vertices; i++) {
-        for (int j = 0; j < num_vertices; j++) {
-            printf("%ld ", (long)MATRIX(*directed_predecessors, i, j));
-        }
-        printf("\n");
-    }
+    // // print predecessor matrix
+    // printf("directed_predecessors \n");
+    // for (int i = 0; i < num_vertices; i++) {
+    //     for (int j = 0; j < num_vertices; j++) {
+    //         printf("%ld ", (long)MATRIX(*directed_predecessors, i, j));
+    //     }
+    //     printf("\n");
+    // }
 
     // Also save the paths to a separate file
     char filename[MAX_FILENAME_LENGTH];
