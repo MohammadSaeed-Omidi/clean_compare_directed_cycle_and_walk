@@ -63,7 +63,7 @@ void calculate_tour_length(TSPResult* instance_result, long int num_vertices, in
     for (int i = 0; i < n; i++) {
         int from = tour[i];
         int to = tour[(i + 1) % n];  // Wrap around to start for last node
-        length += MATRIX(*directed_to_undirected_distances, from, to);
+        length += (int)MATRIX(*directed_to_undirected_distances, from, to);
     }
 
     // Clean up
@@ -147,7 +147,7 @@ void calculate_transformed_tour_length(TSPResult* instance_result, long int num_
     for (int i = 0; i < n; i++) {
         int from = tour[i];
         int to = tour[(i + 1) % n];  // Wrap around to start for last node
-        length += MATRIX(*directed_to_undirected_shortest_path_distances, from, to);
+        length += (int)MATRIX(*directed_to_undirected_shortest_path_distances, from, to);
     }
 
     
