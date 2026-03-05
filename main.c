@@ -48,7 +48,12 @@ int main() {
                 num_vertices);
         system(mkdir_command);
     
+        // bool check_node = true;
         for (int num_instance = 0; num_instance < NUM_INSTANCES; num_instance++) {
+            // if (num_vertices == 800 && check_node) {
+            //     num_instance = 335;
+            //     check_node = false;
+            // }
             printf("\n=== Creating instance %d with %ld vertices ===\n", num_instance, num_vertices);
 
             // Generate the matrix in memory
@@ -154,6 +159,20 @@ int main() {
             // printf("walk_normalized_value: %lf\n", instance_result.walk_normalized_value);
             // printf("walk_number_of_steps: %ld\n", instance_result.walk_number_of_steps);
             
+            // ========== CLEANUP ==========
+            // 1. Destroy igraph matrix
+            igraph_matrix_destroy(&directed_distances);
+            igraph_matrix_destroy(&directed_to_undirected_distances);
+            igraph_matrix_destroy(&directed_shortest_path_distances);
+            igraph_matrix_destroy(&directed_predecessors);
+            igraph_matrix_destroy(&directed_to_undirected_shortest_path_distances);
+            
+            // 2. Destroy igraph vector
+            igraph_vector_destroy(&directed_weights);
+            igraph_vector_int_destroy(&directed_edges);
+
+            // 3. Destroy igraph
+            igraph_destroy(&directed_graph);
         }
     }
     return 0;
