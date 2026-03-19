@@ -170,9 +170,10 @@ def reconstruct_path_safe(source, target, predecessors):
     
     return path
 
+
 print("\n\n==========================Directed========================\n\n")
 
-filename = "build/instances/10_nodes/directed/cycle_10_nodes_instance_0.tsp"
+filename = "build/instances/50_nodes/directed/cycle_50_nodes_instance_0.tsp"
 dimension, distance_matrix = read_tsp_file(filename)
 
 print(f"TSP instance with {dimension} nodes")
@@ -189,7 +190,7 @@ print("Sample edge with weight:", list(G_vanila.edges(data=True))[0])
 
 G_vanila_shortest_path = every_shortest_path(G_vanila)
 
-predecessor_path = r"build/instances/10_nodes/predecessors_matrix_n_10_i_0.paths"
+predecessor_path = r"build/instances/50_nodes/predecessors_matrix_n_50_i_0.paths"
 predecessor_matrix = read_predecessor_matrix(predecessor_path)
 print("Predecessor matrix:")
 for row in predecessor_matrix:
@@ -199,7 +200,7 @@ for row in predecessor_matrix:
 ### transformed
 
 print("=========transformed==============")
-filename = "build/instances/10_nodes/directed/walk_10_nodes_instance_0.tsp"
+filename = "build/instances/50_nodes/directed/walk_50_nodes_instance_0.tsp"
 dimension, distance_matrix = read_tsp_file(filename)
 
 print(f"TSP instance with {dimension} nodes")
@@ -250,3 +251,86 @@ print(fraud_edge_path_list)
 print("="*30)
 print("diffrent path lenght")
 print(diffrent_edge_lenght)
+
+
+def read_solution_file(filename):
+    """Read TSP file and create NetworkX graph"""
+    
+    with open(filename, 'r') as f:
+        lines = f.readlines()
+
+    aws = []
+
+    for idx, line in enumerate(lines):
+        if idx == 0:
+            continue
+        
+        line = line.strip()
+        node_list = line.split(" ")
+        for node in node_list:
+            aws.append(int(node))
+        # print(line)
+        # print()
+
+    # print(aws)
+    return aws
+    
+
+
+filename = "/home/lonely/Desktop/new codes/clean_compare_directed_cycle_and_walk/build/instances/50_nodes/walk_directed_to_undirected_tsp_instance_n_50_i_0.sol"
+aws = read_solution_file(filename)
+# aws.reverse()
+print(aws)
+sum = 0
+for n in range(len(aws)):
+    i = int(aws[n%len(aws)] / 2)
+    j = int(aws[(n+1)%len(aws)] / 2)
+    # print(n, i, j)
+    if i==j:
+        continue
+    sum += G_vanila_shortest_path[(i, j)][0]
+
+
+print(sum)
+
+# aws.reverse()
+# for n in range(len(aws)):
+#     i = int(aws[n%len(aws)] / 2)
+#     j = int(aws[(n+1)%len(aws)] / 2)
+#     # print(n, i, j)
+#     if i==j:
+#         continue
+#     sum += G_vanila_shortest_path[(i, j)][0]
+
+
+# print(sum)
+
+# filename = "/home/lonely/Desktop/new codes/clean_compare_directed_cycle_and_walk/build/instances/50_nodes/cycle_directed_to_undirected_tsp_instance_n_50_i_0.sol"
+# aws2 = read_solution_file(filename)
+# print(aws2)
+# sum = 0
+# for n in range(len(aws2)):
+#     i = int(aws2[n%len(aws2)] / 2)
+#     j = int(aws2[(n+1)%len(aws2)] / 2)
+#     # print(n, i, j)
+#     if i==j:
+#         continue
+#     sum += G_vanila_shortest_path[(i, j)][0]
+
+
+# print(sum)
+
+# aws.reverse()
+# for n in range(len(aws)):
+#     i = int(aws[n%len(aws)] / 2)
+#     j = int(aws[(n+1)%len(aws)] / 2)
+#     # print(n, i, j)
+#     if i==j:
+#         continue
+#     sum += G_vanila_shortest_path[(i, j)][0]
+
+
+# print(sum)
+# aws.reverse()
+# if aws == aws2:
+#     print("gsdgfdsgsdf")
