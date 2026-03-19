@@ -11,8 +11,8 @@
 #include <igraph/igraph.h>
 
 #define MAX_PATH_LENGTH 512
-#define CSV_HEADER "Nodes,Instance,CycleOptimalValue,CycleNormalizedValue,WalkOptimalValue,WalkNormalizedValue,WlakNumberOfSteps\n"
-#define CONCORDE_PATH "/home/kyoshin/Desktop/codes/research/clean_compare_directed_cycle_and_walk/concorde-bin"
+#define CSV_HEADER "Nodes,Instance,CycleOptimalValue,CycleNormalizedValue,WalkOptimalValue,WalkNormalizedValue,WlakNumberOfSteps,Reverse\n"
+#define CONCORDE_PATH "/home/lonely/Downloads/concorde/concorde-bin"
 
 // Structure to hold TSP solution results
 typedef struct {
@@ -23,16 +23,20 @@ typedef struct {
     double walk_optimal_value;
     double walk_normalized_value;
     long int walk_number_of_steps;
+    int reverse;
 } TSPResult;
 
 void solve_directed_to_undirected_tsp_instances(TSPResult* instance_result, long int num_vertices, int num_instance, igraph_matrix_t* directed_to_undirected_distances);
 void calculate_tour_length(TSPResult* instance_result, long int num_vertices, int num_instance, igraph_matrix_t* directed_to_undirected_distances);
 
 void solve_transformed_directed_to_undirected_tsp_instances(TSPResult* instance_result, long int num_vertices, int num_instance,
-    igraph_matrix_t* directed_to_undirected_shortest_path_distances, igraph_matrix_t* directed_predecessors);
+    igraph_matrix_t* directed_to_undirected_shortest_path_distances, igraph_matrix_t* directed_shortest_path_distances,
+    igraph_matrix_t* directed_predecessors);
 void calculate_transformed_tour_length(TSPResult* instance_result, long int num_vertices, int num_instance,
-    igraph_matrix_t* directed_to_undirected_shortest_path_distances, igraph_matrix_t* directed_predecessors);
-void build_complete_path(TSPResult* instance_result, int* tour, long int num_vertices, igraph_matrix_t* directed_predecessors);
+    igraph_matrix_t* directed_to_undirected_shortest_path_distances, igraph_matrix_t* directed_shortest_path_distances,
+    igraph_matrix_t* directed_predecessors);
+void build_complete_path(TSPResult* instance_result, int* tour, long int num_vertices,
+    igraph_matrix_t* directed_shortest_path_distances, igraph_matrix_t* directed_predecessors);
 
 void write_results_to_csv(const TSPResult* result);
 #endif // SOLVE_INSTANCE_H

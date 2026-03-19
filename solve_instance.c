@@ -86,7 +86,8 @@ void calculate_tour_length(TSPResult* instance_result, long int num_vertices, in
 
 
 void solve_transformed_directed_to_undirected_tsp_instances(TSPResult* instance_result, long int num_vertices, int num_instance,
-    igraph_matrix_t* directed_to_undirected_shortest_path_distances, igraph_matrix_t* directed_predecessors) {
+    igraph_matrix_t* directed_to_undirected_shortest_path_distances, igraph_matrix_t* directed_shortest_path_distances,
+    igraph_matrix_t* directed_predecessors) {
     // Change to the specific node directory    
     char dir_path[256];
     snprintf(dir_path, sizeof(dir_path), "%ld_nodes", num_vertices);
@@ -107,14 +108,15 @@ void solve_transformed_directed_to_undirected_tsp_instances(TSPResult* instance_
     system(solve_command);
 
     int cycle_optimal_value;
-    calculate_transformed_tour_length(instance_result, num_vertices, num_instance, directed_to_undirected_shortest_path_distances, directed_predecessors);
+    calculate_transformed_tour_length(instance_result, num_vertices, num_instance, directed_to_undirected_shortest_path_distances, directed_shortest_path_distances, directed_predecessors);
 
     // Go back to original directory (optional, depends on your needs)
     chdir("..");  // Go up one level
 }
 
 void calculate_transformed_tour_length(TSPResult* instance_result, long int num_vertices, int num_instance,
-    igraph_matrix_t* directed_to_undirected_shortest_path_distances, igraph_matrix_t* directed_predecessors) {
+    igraph_matrix_t* directed_to_undirected_shortest_path_distances, igraph_matrix_t* directed_shortest_path_distances,
+    igraph_matrix_t* directed_predecessors) {
     char sol_filename[MAX_FILENAME_LENGTH];
     snprintf(sol_filename, sizeof(sol_filename), "walk_directed_to_undirected_tsp_instance_n_%ld_i_%d.sol", num_vertices, num_instance);
 
@@ -165,22 +167,28 @@ void calculate_transformed_tour_length(TSPResult* instance_result, long int num_
     instance_result->walk_normalized_value = instance_result->walk_optimal_value/MAX_WEIGHT;
 
     // calculate number of steps in walk
-    build_complete_path(instance_result, tour, num_vertices, directed_predecessors);
+    build_complete_path(instance_result, tour, num_vertices, directed_shortest_path_distances, directed_predecessors);
     // Clean up
     free(tour);
     fclose(fp);
 }
 
 // Alternative version that also builds an array of the complete path
-void build_complete_path(TSPResult* instance_result, int* tour, long int num_vertices, igraph_matrix_t* directed_predecessors) {
+void build_complete_path(TSPResult* instance_result, int* tour, long int num_vertices,
+    igraph_matrix_t* directed_shortest_path_distances, igraph_matrix_t* directed_predecessors) {
     // First, calculate total length needed
     int total_length = 1; // Start with first node
     
     long int n = num_vertices*2;
+    int new_tour_lenght = 0;
 
     for (int i = 0; i < n; i++) {
         int from = tour[i]/2;
         int to = tour[(i + 1)%n]/2;  // Wrap around to start for last node
+        if (from == to) {
+            continue;
+        }
+        new_tour_lenght += (int)MATRIX(*directed_shortest_path_distances, from, to);
 
         int current = to;
         while (current != from) {
@@ -188,15 +196,44 @@ void build_complete_path(TSPResult* instance_result, int* tour, long int num_ver
             total_length++;
         }
     }
+    printf("new_tour_lenght: %d, walk_optimal_value:%d", new_tour_lenght, (int)instance_result->walk_optimal_value);
+    
+    if (new_tour_lenght == (int)instance_result->walk_optimal_value) {
 
-    // compelte tspresult
-    instance_result->walk_number_of_steps = total_length-1;
+        // compelte tspresult
+        instance_result->walk_number_of_steps = total_length-1;
+    }
 
-    // total_length += n;
+    else {
+        // second reverse
+        total_length = 1; // Start with first node
+        
+        n = num_vertices*2;
+        new_tour_lenght = 0;
 
-    // Allocate final path array
-    int* complete_path = malloc(total_length * sizeof(int));
-    if (!complete_path) return;
+        for (long int i = n; i > 0; i--) {
+            int from = tour[i]/2;
+            int to = tour[(i - 1)%n]/2;  // Wrap around to start for last node
+            new_tour_lenght += (int)MATRIX(*directed_shortest_path_distances, from, to);
+
+            int current = to;
+            while (current != from) {
+                current = (int)MATRIX(*directed_predecessors, from, current);
+                total_length++;
+            }
+
+        // compelte tspresult
+        instance_result->walk_number_of_steps = total_length-1;
+        instance_result->reverse = 1;
+
+        }
+    }
+    
+    // // total_length += n;
+
+    // // Allocate final path array
+    // int* complete_path = malloc(total_length * sizeof(int));
+    // if (!complete_path) return;
     
     // // Build the complete path
     // int path_index = 0;
@@ -267,14 +304,15 @@ void write_results_to_csv(const TSPResult* result) {
     // double relative_diff = absolute_diff / result->walk_optimal_value;
     
     // Write results
-    fprintf(csv_file, "%d,%d,%.2f,%f,%.2f,%f,%ld\n",
+    fprintf(csv_file, "%d,%d,%.2f,%f,%.2f,%f,%ld,%d\n",
             result->nodes,
             result->instance_num,
             result->cycle_optimal_value,
             result->cycle_normalized_value,
             result->walk_optimal_value,
             result->walk_normalized_value,
-            result->walk_number_of_steps
+            result->walk_number_of_steps,
+            result->reverse
             // absolute_diff,
             // relative_diff
         );
