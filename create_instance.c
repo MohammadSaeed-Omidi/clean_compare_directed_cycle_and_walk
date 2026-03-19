@@ -40,7 +40,7 @@ void generate_full_graph_weights(int num_vertices, igraph_matrix_t* directed_dis
                 
                 // MATRIX(*directed_distances, i, j) = generate_rnadom_uniform()+EPSILON;  // Random weight 0-MAX_WEIGHT
                 // matrix[i][j] = (int)(exponential_random(1)*MAX_WEIGHT)+EPSILON;  // exponential with gamma 1
-                MATRIX(*directed_distances, i, j) = (int)(generate_beta_1_d_t2(1.0/7)*MAX_WEIGHT)+EPSILON; // beata 1, d
+                MATRIX(*directed_distances, i, j) = (int)(generate_beta_1_d_t2(1)*MAX_WEIGHT)+EPSILON; // beata 1, d
             }
         }
     }
