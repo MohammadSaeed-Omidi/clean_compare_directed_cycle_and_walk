@@ -181,52 +181,59 @@ void build_complete_path(TSPResult* instance_result, int* tour, long int num_ver
     
     long int n = num_vertices*2;
     int new_tour_lenght = 0;
+    int current = -1;
+    int from = -1;
+    int to = -1;
 
     for (int i = 0; i < n; i++) {
-        int from = tour[i]/2;
-        int to = tour[(i + 1)%n]/2;  // Wrap around to start for last node
+        from = tour[i%n]/2;
+        to = tour[(i + 1)%n]/2;  // Wrap around to start for last node
         if (from == to) {
             continue;
         }
         new_tour_lenght += (int)MATRIX(*directed_shortest_path_distances, from, to);
 
-        int current = to;
+        current = to;
         while (current != from) {
             current = (int)MATRIX(*directed_predecessors, from, current);
             total_length++;
         }
     }
-    printf("new_tour_lenght: %d, walk_optimal_value:%d", new_tour_lenght, (int)instance_result->walk_optimal_value);
+    printf("new_tour_lenght: %d, walk_optimal_value:%d\n", new_tour_lenght, (int)instance_result->walk_optimal_value);
     
     if (new_tour_lenght == (int)instance_result->walk_optimal_value) {
 
         // compelte tspresult
         instance_result->walk_number_of_steps = total_length-1;
+        instance_result->reverse = 0;
     }
 
     else {
         // second reverse
         total_length = 1; // Start with first node
         
-        n = num_vertices*2;
         new_tour_lenght = 0;
+        from = -1;
+        to = -1;
 
         for (long int i = n; i > 0; i--) {
-            int from = tour[i]/2;
-            int to = tour[(i - 1)%n]/2;  // Wrap around to start for last node
+            from = tour[i%n]/2;
+            to = tour[(i - 1)%n]/2;  // Wrap around to start for last node
+            if (from == to) {
+                continue;
+            }
             new_tour_lenght += (int)MATRIX(*directed_shortest_path_distances, from, to);
 
-            int current = to;
+            current = to;
             while (current != from) {
                 current = (int)MATRIX(*directed_predecessors, from, current);
                 total_length++;
             }
-
+        }
+        printf("reverse_new_tour_lenght: %d, walk_optimal_value:%d\n", new_tour_lenght, (int)instance_result->walk_optimal_value);
         // compelte tspresult
         instance_result->walk_number_of_steps = total_length-1;
         instance_result->reverse = 1;
-
-        }
     }
     
     // // total_length += n;
