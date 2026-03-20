@@ -148,7 +148,7 @@ int main() {
             instance_result.walk_optimal_value = -1;
             instance_result.walk_normalized_value = -1;
             instance_result.walk_number_of_steps = -1;
-            instance_result.reverse = 0;
+            instance_result.reverse = -1;
 
             solve_directed_to_undirected_tsp_instances(&instance_result, num_vertices, num_instance, &directed_to_undirected_distances);
             solve_transformed_directed_to_undirected_tsp_instances(&instance_result, num_vertices, num_instance, &directed_to_undirected_shortest_path_distances, &directed_shortest_path_distances, &directed_predecessors);
