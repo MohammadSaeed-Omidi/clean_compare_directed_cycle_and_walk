@@ -311,7 +311,7 @@ def createAndSolveModel2MTZ(G, runtime: int = 600, acuracy: float = 0.00001)->in
 
 print("\n\n==========================Directed========================\n\n")
 
-filename = "build/instances/10_nodes/directed/cycle_10_nodes_instance_0.tsp"
+filename = "build/instances/50_nodes/directed/cycle_50_nodes_instance_0.tsp"
 dimension, distance_matrix = read_tsp_file(filename)
 
 print(f"TSP instance with {dimension} nodes")
@@ -328,7 +328,7 @@ print("Sample edge with weight:", list(G_vanila.edges(data=True))[0])
 
 G_vanila_shortest_path = every_shortest_path(G_vanila)
 
-predecessor_path = r"build/instances/10_nodes/predecessors_matrix_n_10_i_0.paths"
+predecessor_path = r"build/instances/50_nodes/predecessors_matrix_n_50_i_0.paths"
 predecessor_matrix = read_predecessor_matrix(predecessor_path)
 print("Predecessor matrix:")
 for row in predecessor_matrix:
@@ -338,7 +338,7 @@ for row in predecessor_matrix:
 ### transformed
 
 print("=========transformed==============")
-filename = "build/instances/10_nodes/directed/walk_10_nodes_instance_0.tsp"
+filename = "build/instances/50_nodes/directed/walk_50_nodes_instance_0.tsp"
 dimension, distance_matrix = read_tsp_file(filename)
 
 print(f"TSP instance with {dimension} nodes")
