@@ -9,9 +9,11 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <igraph/igraph.h>
+#include <time.h> // Required for clock()
+#include <sys/time.h>   // For gettimeofday()
 
 #define MAX_PATH_LENGTH 512
-#define CSV_HEADER "Nodes,Instance,CycleOptimalValue,CycleNormalizedValue,WalkOptimalValue,WalkNormalizedValue,WlakNumberOfSteps,Reverse\n"
+#define CSV_HEADER "Nodes,Instance,CycleOptimalValue,CycleNormalizedValue,WalkOptimalValue,WalkNormalizedValue,WlakNumberOfSteps,Reverse,CycleTime,WalkTime\n"
 #define CONCORDE_PATH "/home/lonely/Downloads/concorde/concorde-bin"
 
 // Structure to hold TSP solution results
@@ -24,6 +26,8 @@ typedef struct {
     double walk_normalized_value;
     long int walk_number_of_steps;
     int reverse;
+    double cycle_time;
+    double walk_time;
 } TSPResult;
 
 void solve_directed_to_undirected_tsp_instances(TSPResult* instance_result, long int num_vertices, int num_instance, igraph_matrix_t* directed_to_undirected_distances);
