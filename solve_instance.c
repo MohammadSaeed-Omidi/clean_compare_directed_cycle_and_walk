@@ -19,11 +19,39 @@ void solve_directed_to_undirected_tsp_instances(TSPResult* instance_result, long
     char file_name[MAX_FILENAME_LENGTH];
     snprintf(file_name, sizeof(file_name), "cycle_directed_to_undirected_tsp_instance_n_%ld_i_%d.tsp", num_vertices, num_instance);
     
-    char solve_command[512+256+256];
+    char solve_command[512 + 256 + 256];
     snprintf(solve_command, sizeof(solve_command), "%s -x %s", CONCORDE_PATH, file_name);
-    system(solve_command);
 
-    int cycle_optimal_value;
+    // --- CPU Time Measurement ---
+    clock_t start_cpu = clock();
+
+    // --- Wall-Clock Time Measurement ---
+    struct timeval start_wall, end_wall;
+    gettimeofday(&start_wall, NULL);
+
+    // Execute the system command
+    int system_return_code = system(solve_command);
+
+    // --- CPU Time Measurement ---
+    clock_t end_cpu = clock();
+    double cpu_time_used = ((double)(end_cpu - start_cpu)) / CLOCKS_PER_SEC;
+
+    // --- Wall-Clock Time Measurement ---
+    gettimeofday(&end_wall, NULL);
+    double wall_time_used = (end_wall.tv_sec - start_wall.tv_sec) + (end_wall.tv_usec - start_wall.tv_usec) / 1000000.0;
+    instance_result->cycle_time = wall_time_used;
+
+    printf("----------------------------------------\n");
+    if (system_return_code == -1) {
+        perror("system() call failed");
+    } else {
+        printf("System command executed.\n");
+        printf("Return code: %d\n", system_return_code);
+    }
+    printf("CPU time used: %f seconds\n", cpu_time_used);
+    printf("Wall-clock time used: %f seconds\n", wall_time_used);
+    printf("----------------------------------------\n");
+
     calculate_tour_length(instance_result, num_vertices, num_instance, directed_to_undirected_distances);
 
     // Go back to original directory (optional, depends on your needs)
@@ -103,11 +131,39 @@ void solve_transformed_directed_to_undirected_tsp_instances(TSPResult* instance_
     char file_name[MAX_FILENAME_LENGTH];
     snprintf(file_name, sizeof(file_name), "walk_directed_to_undirected_tsp_instance_n_%ld_i_%d.tsp", num_vertices, num_instance);
     
-    char solve_command[512+256+256];
+    char solve_command[512 + 256 + 256];
     snprintf(solve_command, sizeof(solve_command), "%s -x %s", CONCORDE_PATH, file_name);
-    system(solve_command);
 
-    int cycle_optimal_value;
+    // --- CPU Time Measurement ---
+    clock_t start_cpu = clock();
+
+    // --- Wall-Clock Time Measurement ---
+    struct timeval start_wall, end_wall;
+    gettimeofday(&start_wall, NULL);
+
+    // Execute the system command
+    int system_return_code = system(solve_command);
+
+    // --- CPU Time Measurement ---
+    clock_t end_cpu = clock();
+    double cpu_time_used = ((double)(end_cpu - start_cpu)) / CLOCKS_PER_SEC;
+
+    // --- Wall-Clock Time Measurement ---
+    gettimeofday(&end_wall, NULL);
+    double wall_time_used = (end_wall.tv_sec - start_wall.tv_sec) + (end_wall.tv_usec - start_wall.tv_usec) / 1000000.0;
+    instance_result->walk_time = wall_time_used;
+
+    printf("----------------------------------------\n");
+    if (system_return_code == -1) {
+        perror("system() call failed");
+    } else {
+        printf("System command executed.\n");
+        printf("Return code: %d\n", system_return_code);
+    }
+    printf("CPU time used: %f seconds\n", cpu_time_used);
+    printf("Wall-clock time used: %f seconds\n", wall_time_used);
+    printf("----------------------------------------\n");
+    
     calculate_transformed_tour_length(instance_result, num_vertices, num_instance, directed_to_undirected_shortest_path_distances, directed_shortest_path_distances, directed_predecessors);
 
     // Go back to original directory (optional, depends on your needs)
@@ -311,7 +367,7 @@ void write_results_to_csv(const TSPResult* result) {
     // double relative_diff = absolute_diff / result->walk_optimal_value;
     
     // Write results
-    fprintf(csv_file, "%d,%d,%.2f,%f,%.2f,%f,%ld,%d\n",
+    fprintf(csv_file, "%d,%d,%.2f,%f,%.2f,%f,%ld,%d,%f,%f\n",
             result->nodes,
             result->instance_num,
             result->cycle_optimal_value,
@@ -319,7 +375,9 @@ void write_results_to_csv(const TSPResult* result) {
             result->walk_optimal_value,
             result->walk_normalized_value,
             result->walk_number_of_steps,
-            result->reverse
+            result->reverse,
+            result->cycle_time,
+            result->walk_time
             // absolute_diff,
             // relative_diff
         );
